@@ -1,2 +1,2 @@
 # chubb-training-repo
-This is my personal reflection of chubb training
+This is my personal reflection on chubb training
