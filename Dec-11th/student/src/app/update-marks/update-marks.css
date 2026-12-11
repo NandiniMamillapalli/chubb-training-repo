@@ -1,0 +1,59 @@
+
+.marks-container {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 12px;
+  max-width: 550px;
+  font-family: Arial, sans-serif;
+}
+
+.subject-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.subject-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.marks-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marks-controls button {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.marks-controls button:hover {
+  background: #e0e7ff;
+}
+
+.mark-value {
+  min-width: 20px;
+  text-align: center;
+}
+
+.reset-btn {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #e0e7ff;
+}

@@ -1,0 +1,43 @@
+
+<div class="marks-container">
+
+  @for (subject of subjects; track subject; let i = $index) {
+
+    <div class="subject-row">
+
+      <span class="subject-name">
+        {{ subject }}
+      </span>
+
+      <div class="marks-controls">
+
+        <button
+          type="button"
+          (click)="decreaseMark(i)">
+          −
+        </button>
+
+        <span class="mark-value">
+          {{ marks[i] }}
+        </span>
+
+        <button
+          type="button"
+          (click)="increaseMark(i)">
+          +
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+  <button
+    type="button"
+    class="reset-btn"
+    (click)="resetMarks()">
+    Reset Marks
+  </button>
+
+</div>
