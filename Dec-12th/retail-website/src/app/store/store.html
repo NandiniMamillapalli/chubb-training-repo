@@ -1,0 +1,887 @@
+
+<header class="header">
+
+    <div class="top-bar">
+
+        <a routerLink="/home" class="logo">
+
+            Retail Website
+
+        </a>
+
+
+        <div class="search-box">
+
+            <input
+
+                type="text"
+
+                placeholder="Search products..."
+
+                [(ngModel)]="searchText"
+
+                (keyup.enter)="router.navigate(['/products'])"
+
+            >
+
+            <button
+
+                type="button"
+
+                (click)="router.navigate(['/products'])">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <nav class="navbar">
+
+        <a routerLink="/home"
+           [class.active]="page === 'home'">
+
+            Home
+
+        </a>
+
+
+        <a routerLink="/products"
+           [class.active]="page === 'products'">
+
+            Products
+
+        </a>
+
+
+        <a routerLink="/about"
+           [class.active]="page === 'about'">
+
+            About Us
+
+        </a>
+
+
+        <a routerLink="/contact"
+           [class.active]="page === 'contact'">
+
+            Contact Us
+
+        </a>
+
+
+        <a routerLink="/cart"
+           [class.active]="page === 'cart'">
+
+            Cart ({{ cartCount() }})
+
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+@if (page === 'home') {
+
+    <section class="hero">
+
+        <div>
+
+            <h1>
+
+                Welcome to Retail Website
+
+            </h1>
+
+            <p>
+
+                Discover amazing products at great prices.
+
+            </p>
+
+            <button
+
+                class="primary-btn"
+
+                routerLink="/products">
+
+                Shop Now
+
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+
+            🛍️
+
+        </div>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-grid">
+
+            @for (product of products.slice(0, 4); track product.id) {
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        {{ product.emoji }}
+
+                    </div>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.description }}</p>
+
+                    <h3>
+                        {{ product.price | currency:'INR':'symbol':'1.0-0' }}
+                    </h3>
+
+                    <button
+
+                        class="primary-btn"
+
+                        (click)="addToCart(product)">
+
+                        Add to Cart
+
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+
+        <button
+
+            class="secondary-btn"
+
+            routerLink="/products">
+
+            View All Products
+
+        </button>
+
+    </section>
+
+}
+
+
+
+<!-- PRODUCTS PAGE -->
+
+@if (page === 'products') {
+
+    <section class="container page">
+
+        <h1>Our Products</h1>
+
+        <p>Explore our product collection.</p>
+
+
+        <div class="filters">
+
+            <input
+
+                type="text"
+
+                placeholder="Search products..."
+
+                [(ngModel)]="searchText"
+
+            >
+
+
+            <select [(ngModel)]="selectedCategory">
+
+                @for (category of categories; track category) {
+
+                    <option [value]="category">
+
+                        {{ category }}
+
+                    </option>
+
+                }
+
+            </select>
+
+        </div>
+
+
+        <div class="product-grid">
+
+            @for (product of filteredProducts; track product.id) {
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        {{ product.emoji }}
+
+                    </div>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.description }}</p>
+
+                    <p>Category: {{ product.category }}</p>
+
+                    <p>Rating: ⭐ {{ product.rating }}</p>
+
+                    <h3>
+
+                        {{ product.price | currency:'INR':'symbol':'1.0-0' }}
+
+                    </h3>
+
+
+                    <button
+
+                        class="primary-btn"
+
+                        (click)="addToCart(product)">
+
+                        Add to Cart
+
+                    </button>
+
+                </div>
+
+            } @empty {
+
+                <p>No products found.</p>
+
+            }
+
+        </div>
+
+    </section>
+
+}
+
+
+
+<!-- ABOUT PAGE -->
+
+@if (page === 'about') {
+
+    <section class="container page">
+
+        <h1>About Us</h1>
+
+        <div class="about-card">
+
+            <h2>Welcome to Retail Website</h2>
+
+            <p>
+
+                Retail Website is an online shopping demonstration
+
+                application developed using Angular.
+
+            </p>
+
+            <p>
+
+                Our goal is to provide a simple and convenient
+
+                shopping experience.
+
+            </p>
+
+            <h3>Our Features</h3>
+
+            <ul>
+
+                <li>Easy product browsing</li>
+
+                <li>Product search and filtering</li>
+
+                <li>Shopping cart management</li>
+
+                <li>Simple checkout process</li>
+
+                <li>Contact form</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+}
+
+
+
+<!-- CONTACT PAGE -->
+
+@if (page === 'contact') {
+
+    <section class="container page">
+
+        <h1>Contact Us</h1>
+
+        <p>Have questions? Send us a message.</p>
+
+
+        <div class="contact-layout">
+
+            <form
+
+                class="form-card"
+
+                #contactForm="ngForm"
+
+                (ngSubmit)="submitContact()">
+
+
+                <label>Name</label>
+
+                <input
+
+                    type="text"
+
+                    name="name"
+
+                    [(ngModel)]="contact.name"
+
+                    required
+
+                    minlength="3"
+
+                    #contactName="ngModel"
+
+                >
+
+                @if (contactName.invalid && contactName.touched) {
+
+                    <small class="error">
+
+                        Name must contain at least 3 characters.
+
+                    </small>
+
+                }
+
+
+                <label>Email</label>
+
+                <input
+
+                    type="email"
+
+                    name="email"
+
+                    [(ngModel)]="contact.email"
+
+                    required
+
+                    email
+
+                    #contactEmail="ngModel"
+
+                >
+
+                @if (contactEmail.invalid && contactEmail.touched) {
+
+                    <small class="error">
+
+                        Enter a valid email address.
+
+                    </small>
+
+                }
+
+
+                <label>Subject</label>
+
+                <input
+
+                    type="text"
+
+                    name="subject"
+
+                    [(ngModel)]="contact.subject"
+
+                    required
+
+                >
+
+
+                <label>Message</label>
+
+                <textarea
+
+                    name="message"
+
+                    rows="5"
+
+                    [(ngModel)]="contact.message"
+
+                    required
+
+                    minlength="10"
+
+                    #contactMessage="ngModel"
+
+                ></textarea>
+
+                @if (contactMessage.invalid && contactMessage.touched) {
+
+                    <small class="error">
+
+                        Message must contain at least 10 characters.
+
+                    </small>
+
+                }
+
+
+                <button
+
+                    class="primary-btn"
+
+                    type="submit"
+
+                    [disabled]="contactForm.invalid">
+
+                    Submit
+
+                </button>
+
+
+                @if (contactSubmitted) {
+
+                    <p class="success">
+
+                        Message submitted successfully!
+
+                    </p>
+
+                }
+
+            </form>
+
+
+            <div class="contact-info">
+
+                <h2>Contact Information</h2>
+
+                <p>Email: support&#64;retailwebsite.example</p>
+
+                <p>Phone: +91 90000 00000</p>
+
+                <p>Address: Andhra Pradesh, India</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+}
+
+
+
+<!-- CART PAGE -->
+
+@if (page === 'cart') {
+
+    <section class="container page">
+
+        <h1>Shopping Cart</h1>
+
+
+        @if (cart().length === 0) {
+
+            <div class="empty-cart">
+
+                <h2>Your cart is empty 🛒</h2>
+
+                <button
+
+                    class="primary-btn"
+
+                    routerLink="/products">
+
+                    Shop Now
+
+                </button>
+
+            </div>
+
+        } @else {
+
+            <div class="cart-layout">
+
+                <div class="cart-items">
+
+                    @for (item of cart(); track item.product.id) {
+
+                        <div class="cart-item">
+
+                            <div class="cart-emoji">
+
+                                {{ item.product.emoji }}
+
+                            </div>
+
+
+                            <div class="cart-details">
+
+                                <h3>{{ item.product.name }}</h3>
+
+                                <p>
+
+                                    {{ item.product.price | currency:'INR':'symbol':'1.0-0' }}
+
+                                </p>
+
+                            </div>
+
+
+                            <div class="quantity">
+
+                                <button
+
+                                    (click)="decreaseQuantity(item.product.id)">
+
+                                    -
+
+                                </button>
+
+                                <span>{{ item.quantity }}</span>
+
+                                <button
+
+                                    (click)="increaseQuantity(item.product.id)">
+
+                                    +
+
+                                </button>
+
+                            </div>
+
+
+                            <button
+
+                                class="remove-btn"
+
+                                (click)="removeFromCart(item.product.id)">
+
+                                Remove
+
+                            </button>
+
+                        </div>
+
+                    }
+
+                </div>
+
+
+                <div class="summary">
+
+                    <h2>Order Summary</h2>
+
+                    <p>
+
+                        Items: {{ cartCount() }}
+
+                    </p>
+
+                    <h3>
+
+                        Total:
+
+                        {{ cartTotal() | currency:'INR':'symbol':'1.0-0' }}
+
+                    </h3>
+
+
+                    <button
+
+                        class="primary-btn"
+
+                        routerLink="/checkout">
+
+                        Proceed to Checkout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        }
+
+    </section>
+
+}
+
+
+
+<!-- CHECKOUT PAGE -->
+
+@if (page === 'checkout') {
+
+    <section class="container page">
+
+        <h1>Checkout</h1>
+
+
+        @if (cart().length === 0) {
+
+            <div class="empty-cart">
+
+                <h2>Your cart is empty.</h2>
+
+                <button
+
+                    class="primary-btn"
+
+                    routerLink="/products">
+
+                    Browse Products
+
+                </button>
+
+            </div>
+
+        } @else {
+
+            <div class="checkout-layout">
+
+                <form
+
+                    class="form-card"
+
+                    #checkoutForm="ngForm"
+
+                    (ngSubmit)="placeOrder()">
+
+
+                    <h2>Delivery Information</h2>
+
+
+                    <label>Full Name</label>
+
+                    <input
+
+                        type="text"
+
+                        name="name"
+
+                        [(ngModel)]="customer.name"
+
+                        required
+
+                        minlength="3"
+
+                    >
+
+
+                    <label>Email</label>
+
+                    <input
+
+                        type="email"
+
+                        name="email"
+
+                        [(ngModel)]="customer.email"
+
+                        required
+
+                        email
+
+                    >
+
+
+                    <label>Address</label>
+
+                    <textarea
+
+                        name="address"
+
+                        rows="4"
+
+                        [(ngModel)]="customer.address"
+
+                        required
+
+                        minlength="10"
+
+                    ></textarea>
+
+
+                    <label>Payment Method</label>
+
+                    <select
+
+                        name="payment"
+
+                        [(ngModel)]="customer.payment">
+
+                        <option value="Cash on Delivery">
+
+                            Cash on Delivery
+
+                        </option>
+
+                        <option value="Mock UPI Payment">
+
+                            Mock UPI Payment
+
+                        </option>
+
+                        <option value="Mock Card Payment">
+
+                            Mock Card Payment
+
+                        </option>
+
+                    </select>
+
+
+                    <button
+
+                        class="primary-btn"
+
+                        type="submit"
+
+                        [disabled]="checkoutForm.invalid">
+
+                        Place Order
+
+                    </button>
+
+
+                    <p class="note">
+
+                        Demo checkout only. No real payment is processed.
+
+                    </p>
+
+                </form>
+
+
+                <div class="summary">
+
+                    <h2>Order Summary</h2>
+
+
+                    @for (item of cart(); track item.product.id) {
+
+                        <p>
+
+                            {{ item.product.name }}
+
+                            × {{ item.quantity }}
+
+                        </p>
+
+                    }
+
+
+                    <hr>
+
+
+                    <h3>
+
+                        Total:
+
+                        {{ cartTotal() | currency:'INR':'symbol':'1.0-0' }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        }
+
+    </section>
+
+}
+
+
+
+<!-- ORDER SUCCESS PAGE -->
+
+@if (page === 'success') {
+
+    <section class="success-page">
+
+        <div class="success-card">
+
+            <div class="success-icon">
+
+                ✓
+
+            </div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p>
+
+                Thank you for shopping with us.
+
+            </p>
+
+            <p>
+
+                Your demo order has been completed successfully.
+
+            </p>
+
+            <button
+
+                class="primary-btn"
+
+                routerLink="/products">
+
+                Continue Shopping
+
+            </button>
+
+        </div>
+
+    </section>
+
+}
+
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 Retail Website. All Rights Reserved.
+
+    </p>
+
+    <p>
+
+        Built using Angular 22.
+
+    </p>
+
+</footer>
