@@ -1,0 +1,45 @@
+<h2>Product details</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Id</th>
+      <th>Stock</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (product of products; track product.id) {
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.id }}</td>
+
+        <td>{{ product.stock }}</td>
+
+        <td>
+          @if (product.stock > 5) {
+            <span style="color: green">Green</span>
+          }
+          @else if (product.stock > 1) {
+            <span style="color: orange">Orange</span>
+          }
+          @else if (product.stock == 1) {
+            <span style="color: red">Red</span>
+          }
+          @else {
+            <span>Out of Stock</span>
+          }
+        </td>
+
+        <td>
+          <button [disabled]="product.stock <= 0">
+            Purchase
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
