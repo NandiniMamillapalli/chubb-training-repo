@@ -5,7 +5,7 @@ import { Directive, signal, input } from '@angular/core';
   host: {
     '(mouseenter)': 'isHovered.set(true)',
     '(mouseleave)': 'isHovered.set(false)',
-    '[style.backgroundColor]': 'isHovered() ? appHighlight() : null'
+    '[style.backgroundColor]': 'isHovered() ? (appHighlight() || "yellow") : null'
   }
 })
 export class Highlight {
