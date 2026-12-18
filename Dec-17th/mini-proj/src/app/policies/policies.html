@@ -1,0 +1,14 @@
+
+<h2>Available Insurance Policies</h2>
+
+<div *ngFor="let policy of policies">
+  <h3>{{ policy.name }}</h3>
+
+  <p>Policy ID: {{ policy.id }}</p>
+
+  <a [routerLink]="['/policy-details', policy.id]">
+    View Details
+  </a>
+
+  <hr>
+</div>
