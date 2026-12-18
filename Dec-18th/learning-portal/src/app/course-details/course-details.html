@@ -1,0 +1,16 @@
+
+@if (course(); as selectedCourse) {
+  <h2>Course Details</h2>
+
+  <p><b>Course ID:</b> {{ selectedCourse.id }}</p>
+  <p><b>Course Name:</b> {{ selectedCourse.name }}</p>
+  <p><b>Category:</b> {{ selectedCourse.category }}</p>
+  <p><b>Duration:</b> {{ selectedCourse.duration }}</p>
+  <p><b>Fee:</b> {{ selectedCourse.fee | currency:'INR':'symbol':'1.0-0' }}</p>
+  <p><b>Description:</b> {{ selectedCourse.description }}</p>
+
+  <a routerLink="/courses">Back to Courses</a>
+} @else {
+  <h2>Course Not Found</h2>
+  <a routerLink="/courses">Back to Courses</a>
+}
