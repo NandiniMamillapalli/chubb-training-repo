@@ -1,0 +1,7 @@
+:host { display: block; max-width: 1050px; margin: 0 auto; padding: 16px; font-family: Arial, sans-serif; color: #20252b; }
+header, footer { padding: 12px 0; border-bottom: 1px solid #ddd; }
+footer { border-top: 1px solid #ddd; border-bottom: 0; margin-top: 32px; color: #666; }
+nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+main { padding: 20px 0; }
+button, select, input { padding: 7px 10px; margin: 4px; }
+a { color: #075a91; }
