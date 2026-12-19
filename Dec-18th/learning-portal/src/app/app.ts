@@ -1,12 +1,5 @@
-
-import { Component, inject, signal } from '@angular/core';
-import {
-  Router,
-  RouterLink,
-  RouterOutlet,
-  NavigationEnd
-} from '@angular/router';
-import { filter } from 'rxjs';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Auth } from './auth';
 
 @Component({
@@ -17,18 +10,15 @@ import { Auth } from './auth';
 })
 export class App {
 
-  private router = inject(Router);
   auth = inject(Auth);
+  router = inject(Router);
 
-  currentRoute = signal(this.router.url);
+  logout() {
 
-  constructor() {
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(event => {
-        if (event instanceof NavigationEnd) {
-          this.currentRoute.set(event.urlAfterRedirects);
-        }
-      });
+    this.auth.logout();
+
+    this.router.navigate(['/login']);
+
   }
+
 }

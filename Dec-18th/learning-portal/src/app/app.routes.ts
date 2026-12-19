@@ -1,28 +1,45 @@
-
 import { Routes } from '@angular/router';
-
 import { Home } from './home/home';
-import { Courses } from './courses/courses';
-import { Dashboard } from './dashboard/dashboard';
 import { Login } from './login/login';
-import { CourseDetails } from './course-details/course-details';
-
 import { authGuard } from './auth-guard';
+import { reportsResolver } from './reports-resolver';
+import { Admin } from './admin/admin';
+import { AccessDenied } from './access-denied/access-denied';
+import { adminGuard } from './admin-guard';
 
 export const routes: Routes = [
+
   { path: '', component: Home },
-
-  { path: 'courses', component: Courses },
-
-  { path: 'course-details/:id', component: CourseDetails },
-
-  {
-    path: 'dashboard',
-    component: Dashboard,
-    canActivate: [authGuard]
-  },
 
   { path: 'login', component: Login },
 
-  { path: '**', redirectTo: '' }
+  {
+    path: 'payroll',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./payroll/payroll').then(m => m.Payroll)
+  },
+
+  {
+    path: 'reports',
+
+    loadComponent: () =>
+      import('./reports/reports').then(m => m.Reports),
+
+    resolve: {
+      reportData: reportsResolver
+    }
+  },
+
+  {
+  path: 'admin',
+  component: Admin,
+  canActivate: [adminGuard]
+  },
+
+  {
+    path: 'access-denied',
+    component: AccessDenied
+  }
+
 ];

@@ -1,34 +1,81 @@
+import { Injectable, inject, signal, computed } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { tap, switchMap, catchError, throwError } from 'rxjs';
 
-import { Injectable, signal } from '@angular/core';
+interface LoginResponse {
+  accessToken: string;
+}
+
+interface UserProfile {
+  username: string;
+  firstName: string;
+  role: string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class Auth {
 
-  private loggedIn = signal(false);
-  private username = signal('');
+  http = inject(HttpClient);
 
-  login(username: string, password: string): boolean {
-    if (username === 'admin' && password === '12345') {
-      this.loggedIn.set(true);
-      this.username.set(username);
-      return true;
-    }
+  token = signal(localStorage.getItem('accessToken') ?? '');
 
-    return false;
+  role = signal(localStorage.getItem('role') ?? '');
+
+  isLoggedIn = computed(() => this.token() !== '');
+
+  login(username: string, password: string) {
+
+    return this.http.post<LoginResponse>(
+      'https://dummyjson.com/auth/login',
+      { username, password }
+    ).pipe(
+
+      tap(response => {
+
+        localStorage.setItem('accessToken', response.accessToken);
+
+        this.token.set(response.accessToken);
+
+      }),
+
+      switchMap(() =>
+
+        this.http.get<UserProfile>(
+          'https://dummyjson.com/auth/me'
+        )
+
+      ),
+
+      tap(user => {
+
+        this.role.set(user.role);
+
+        localStorage.setItem('role', user.role);
+
+      }),
+
+      catchError(error => {
+
+        this.logout();
+
+        return throwError(() => error);
+
+      })
+
+    );
+
   }
 
-  logout(): void {
-    this.loggedIn.set(false);
-    this.username.set('');
+  logout() {
+
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('role');
+
+    this.token.set('');
+    this.role.set('');
+
   }
 
-  isLoggedIn(): boolean {
-    return this.loggedIn();
-  }
-
-  getUsername(): string {
-    return this.username();
-  }
 }
