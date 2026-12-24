@@ -1,0 +1,8 @@
+<h1>Displaying students from viewbag</h1>
+@* no need for typecasting *@
+<ul>
+    @foreach(var student in ViewBag.Students)
+    {
+        <li>@student</li>
+    }
+</ul>

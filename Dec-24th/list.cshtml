@@ -1,0 +1,14 @@
+<h1>Student</h1>
+
+@{
+    var students = ViewData["Students"] as List<string>;
+}
+@if (students != null)
+{
+    <ul>
+        @foreach (var student in students)
+        {
+            <li>@student</li>
+        }
+    </ul>
+}
