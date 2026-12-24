@@ -1,0 +1,8 @@
+by default we will have 2 navigation: home privacy 
+to add custom navigation go to 
+views == shared === layout.cshtml
+add this item
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Student" asp-action="Index">Student</a>
+</li>
+a new navigation will be added
