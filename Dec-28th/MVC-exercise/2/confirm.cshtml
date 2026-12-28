@@ -1,0 +1,21 @@
+
+<h1>Booking Confirmation</h1>
+
+<h2>@TempData.Peek("Message")</h2>
+
+<p>
+    Hotel Name:
+    @(ViewData["HotelName"] ?? "Not available after redirect")
+</p>
+
+<p>
+    Room Type:
+    @(ViewBag.RoomType ?? "Not available after redirect")
+</p>
+
+<br />
+
+<a asp-controller="Reservation"
+   asp-action="Book">
+    Book Again
+</a>
